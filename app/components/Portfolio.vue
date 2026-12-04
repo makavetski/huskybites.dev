@@ -20,11 +20,11 @@ const site = 'https://huskybites.dev'
 // search engines get the final address everywhere (canonical, hreflang, og:url, links, sitemap).
 const pageUrl = computed(() => site + (props.lang === 'ru' ? '/' : '/en/'))
 
-// Photo: public/photo.webp (a square crop of photo.jpg); if it is missing, the initials are shown.
+// Photo: public/photo.webp (a square crop, cut from the top of the original); if it is missing, the initials are shown.
 const photoOk = ref(true)
 // Header logo: Archie in glasses (public/logo-archie.png, cut from the sticker picture).
-// Footer: footer-archie.webp (Gemini sticker, cut out). footer-me.webp is a spare sticker, not used now.
-// public/archie-1.jpg, archie-2.jpg in the "Archie" section. A missing file is simply not shown.
+// Footer: footer-archie.webp (Gemini sticker, cut out).
+// Photos of the "Archie" and "Вне работы" sections: public/*.webp (preview) and *-full.webp (lightbox). A missing file is simply not shown.
 const stickerOk = ref(true)
 const archieOk = reactive<Record<string, boolean>>({})
 
@@ -166,6 +166,23 @@ function cvClick() {
                 <li v-for="p in job.points" :key="p">{{ p }}</li>
               </ul>
               <p class="tech">{{ job.tech }}</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="pet" class="block">
+        <h2>{{ t.petTitle }}</h2>
+        <ol class="timeline">
+          <li class="job">
+            <p class="period">{{ t.pet.period }}</p>
+            <div class="job-body">
+              <h3>{{ t.pet.company }}<span class="job-role">, {{ t.pet.role }}</span></h3>
+              <p class="product">{{ t.pet.product }}</p>
+              <ul>
+                <li v-for="p in t.pet.points" :key="p">{{ p }}</li>
+              </ul>
+              <p class="tech">{{ t.pet.tech }}</p>
             </div>
           </li>
         </ol>

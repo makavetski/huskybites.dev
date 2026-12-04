@@ -25,6 +25,8 @@ export interface Profile {
   nav: { experience: string; skills: string; contacts: string; switchTo: string }
   experienceTitle: string
   jobs: Job[]
+  petTitle: string
+  pet: Job
   skillsTitle: string
   skills: { group: string; items: string }[]
   languages: string
@@ -68,7 +70,7 @@ export const ru: Profile = {
   name: 'Михаил Маковецкий',
   role: 'Full Stack разработчик: PHP/Laravel и Vue/Nuxt',
   lead:
-    'Fullstack-разработчик, 6 лет коммерческого опыта на PHP/Laravel и Vue.js, последние три года — Vue 3, Nuxt 3 и TypeScript. На платформе по недвижимости для американского клиента (команда 20+) выстроил архитектуру фронтенда, ускорил карту примерно в 5 раз и API примерно на 35%. Руководил командой из четырёх, менторю джунов.',
+    'Fullstack-разработчик, 6 лет коммерческого опыта на PHP/Laravel и Vue.js, последние три года — Vue 3, Nuxt 3 и TypeScript. На платформе по недвижимости для американского клиента (команда 20+) выстроил архитектуру фронтенда, ускорил карту примерно в 5 раз и API примерно на 35%. Руководил командой из четырёх, менторил джунов.',
   status: 'Открыт к предложениям. Минск: удалённо или гибрид, B2B.',
   cta: { telegram: 'Написать в Telegram', cv: 'Скачать резюме', cvNote: 'PDF', cvFile: '/cv-ru.pdf' },
   nav: { experience: 'Опыт', skills: 'Навыки', contacts: 'Контакты', switchTo: 'EN' },
@@ -139,6 +141,21 @@ export const ru: Profile = {
       tech: tech.freelance,
     },
   ],
+  petTitle: 'Пет-проект',
+  pet: {
+    period: '2026',
+    role: 'агрегатор вакансий в Telegram',
+    company: 'HuskyBites jobs bot',
+    product: 'Собирает вакансии по моему стеку с 8 сайтов и 9 Telegram-каналов, фильтрует и публикует в Telegram-канал',
+    points: [
+      'Бот на Cloudflare Workers (TypeScript, база D1): фильтры по наборам технологий, отсев дублей, управление кнопками в Telegram.',
+      'Сборщик на Python на отдельном сервере: hh.ru, rabota.by, Хабр Карьера и Telegram-каналы через Telethon.',
+      'Сопроводительные письма через LLM (Workers AI): письмо по тексту вакансии и резюме, распознавание вакансии со скриншотов; модель выбирал по качеству и стоимости.',
+      'Приватный дашборд со статистикой источников и рынка: зарплаты, навыки, компании.',
+      'Сделан в паре с AI-ассистентом Claude: я ставил задачи, принимал решения, проверял и выкатывал, код писали вместе.',
+    ],
+    tech: 'TypeScript, Cloudflare Workers, D1, Workers AI, Python, Telethon, Telegram Bot API, Chart.js',
+  },
   skillsTitle: 'Навыки',
   skills: [
     { group: 'Основной стек', items: 'PHP 8, Laravel, Vue 3, Nuxt 3, TypeScript, MySQL, Redis' },
@@ -165,7 +182,7 @@ export const ru: Profile = {
   photoAlt: 'Михаил Маковецкий',
   archie: {
     title: 'Арчи',
-    text: 'Мой хаски и напарник в поездках. Отвечает за настроение в команде и проверяет, чтобы я вовремя делал перерывы.',
+    text: 'Мой хаски и напарник в поездках. Отвечает за настроение в команде и следит, чтобы я вовремя делал перерывы.',
     review: { src: '/archie-review.webp', alt: 'Иллюстрация: хаски в очках проверяет код на ноутбуке, рядом Михаил с кофе', caption: 'Арчи проверяет мой код' },
     photos: [
       { src: '/archie-mirror.webp', full: '/archie-mirror-full.webp', alt: 'Хаски Арчи смотрит из окна машины, отражение в боковом зеркале' },
@@ -194,7 +211,7 @@ export const en: Profile = {
   name: 'Mikhail Makavetski',
   role: 'Full Stack Developer: PHP/Laravel and Vue/Nuxt',
   lead:
-    'Full Stack Developer with 6 years of commercial experience in PHP/Laravel and Vue.js, the last three with Vue 3, Nuxt 3 and TypeScript. On a real estate platform for a US client (team of 20+) I set up the frontend architecture, made the map ~5x faster and the API ~35% faster. Led a team of four and mentor juniors.',
+    'Full Stack Developer with 6 years of commercial experience in PHP/Laravel and Vue.js, the last three with Vue 3, Nuxt 3 and TypeScript. On a real estate platform for a US client (team of 20+) I set up the frontend architecture, made the map ~5x faster and the API ~35% faster. Led a team of four and mentored juniors.',
   status: 'Open to new opportunities. Minsk: remote or hybrid, B2B.',
   cta: { telegram: 'Message on Telegram', cv: 'Download CV', cvNote: 'PDF', cvFile: '/cv.pdf' },
   nav: { experience: 'Experience', skills: 'Skills', contacts: 'Contacts', switchTo: 'RU' },
@@ -208,7 +225,7 @@ export const en: Profile = {
       points: [
         'Built the Nuxt frontend and the Laravel backend: multilingual pages and a product catalog with search.',
         'Built an admin panel with authorization and roles: pages, catalog and requests, with search and filters. The catalog is filled without a developer.',
-        'Set up website requests with instant notifications in the admin panel and in Telegram; prepared the site for search engines: SSR, meta tags, sitemap, Open Graph.',
+        'Set up contact requests with instant notifications in the admin panel and in Telegram; prepared the site for search engines: SSR, meta tags, sitemap, Open Graph.',
       ],
       tech: tech.factory,
     },
@@ -265,6 +282,21 @@ export const en: Profile = {
       tech: tech.freelance,
     },
   ],
+  petTitle: 'Side project',
+  pet: {
+    period: '2026',
+    role: 'a Telegram job aggregator',
+    company: 'HuskyBites jobs bot',
+    product: 'Collects vacancies for my stack from 8 job sites and 9 Telegram channels, filters them and posts to a Telegram channel',
+    points: [
+      'Bot on Cloudflare Workers (TypeScript, D1 database): filters by technology sets, duplicate detection, managed with buttons in Telegram.',
+      'Python collector on a separate server: hh.ru, rabota.by, Habr Career and Telegram channels via Telethon.',
+      'Cover letters with an LLM (Workers AI): a letter from the vacancy text and my CV, vacancy text read from screenshots; picked the model by quality and cost.',
+      'Private dashboard with source and market statistics: salaries, skills, companies.',
+      'Built together with the Claude AI assistant: I set the tasks, made the decisions, reviewed and shipped; we wrote the code together.',
+    ],
+    tech: 'TypeScript, Cloudflare Workers, D1, Workers AI, Python, Telethon, Telegram Bot API, Chart.js',
+  },
   skillsTitle: 'Skills',
   skills: [
     { group: 'Core stack', items: 'PHP 8, Laravel, Vue 3, Nuxt 3, TypeScript, MySQL, Redis' },
@@ -291,7 +323,7 @@ export const en: Profile = {
   photoAlt: 'Mikhail Makavetski',
   archie: {
     title: 'Archie',
-    text: 'My husky and travel buddy. In charge of team morale and makes sure I take breaks on time.',
+    text: 'My husky and travel buddy. He is in charge of team morale and makes sure I take breaks on time.',
     review: { src: '/archie-review.webp', alt: 'Illustration: a husky in glasses reviewing code on a laptop, Mikhail with a coffee next to him', caption: 'Archie reviewing my code' },
     photos: [
       { src: '/archie-mirror.webp', full: '/archie-mirror-full.webp', alt: 'Archie the husky looking out of the car window, seen in the side mirror' },
@@ -301,7 +333,7 @@ export const en: Profile = {
     ],
   },
   life: {
-    title: 'Off work',
+    title: 'Outside work',
     photos: [
       { src: '/life-kayak.webp', full: '/life-kayak-full.webp', alt: 'A kayak on the Vistula with Warsaw in the distance', caption: 'Kayaking on the Vistula, Warsaw' },
       { src: '/life-grill.webp', full: '/life-grill-full.webp', alt: 'Mikhail at a barbecue', caption: 'Weekends at the grill' },

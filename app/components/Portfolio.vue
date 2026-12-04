@@ -166,6 +166,12 @@ function cvClick() {
                 <li v-for="p in job.points" :key="p">{{ p }}</li>
               </ul>
               <p class="tech">{{ job.tech }}</p>
+              <div v-if="job.shots" class="shots">
+                <button v-for="(p, n) in job.shots" :key="p.src" class="tile" type="button" :aria-label="`${t.lightbox.open}: ${p.alt}`"
+                  @click="openPhotos(job.shots, n)">
+                  <LoadImg :src="p.src" :alt="p.alt" lazy width="640" height="480" />
+                </button>
+              </div>
             </div>
           </li>
         </ol>
@@ -413,6 +419,9 @@ html.js .hello:has(.li:not(.ready)) .hello-frame { opacity: 0; } /* the text app
   border: 4px solid var(--paper); box-shadow: 0 0 0 1.5px var(--line); }
 .life-title { margin: 40px 0 16px; font-family: var(--display); font-weight: 600; font-size: 20px; }
 .life { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: 12px; margin: 16px 0 0; }
+.shots :deep(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+.shots .tile, .shots .tile .li { border-radius: 12px; }
 .tile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 18px; }
 .tile :deep(img) { transition: transform 200ms ease, opacity 350ms ease; }
 .tile .li { border-radius: 18px; background: var(--paper); } /* the running husky shows on this while the photo loads */

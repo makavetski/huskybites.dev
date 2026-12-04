@@ -11,6 +11,8 @@ export interface Job {
   product: string
   points: string[]
   tech: string
+  // screenshots of the product, shown as small tiles that open in the photo viewer: public/<name>.webp + <name>-full.webp
+  shots?: { src: string; full: string; alt: string; caption: string }[]
 }
 
 export interface Profile {
@@ -115,6 +117,11 @@ export const ru: Profile = {
         'Настроил Docker-окружение с нуля, обновлял Nuxt до новых версий, менторил джунов.',
       ],
       tech: tech.proptech,
+      shots: [
+        { src: '/ci-map.webp', full: '/ci-map-full.webp', alt: 'Connected Investors: список покупателей и карта объектов на ноутбуке и телефоне', caption: 'Список покупателей с картой объектов' },
+        { src: '/ci-stats.webp', full: '/ci-stats-full.webp', alt: 'Connected Investors: статистика по списку объектов', caption: 'Статистика по списку объектов' },
+        { src: '/ci-mobile.webp', full: '/ci-mobile-full.webp', alt: 'Connected Investors: мобильная версия, карта и список объектов', caption: 'Мобильная версия' },
+      ],
     },
     {
       period: 'дек 2021 — авг 2023',
@@ -256,6 +263,11 @@ export const en: Profile = {
         'Set up the Docker environment from scratch, kept Nuxt up to date, mentored juniors.',
       ],
       tech: tech.proptech,
+      shots: [
+        { src: '/ci-map.webp', full: '/ci-map-full.webp', alt: 'Connected Investors: cash buyers list and a property map on a laptop and a phone', caption: 'Cash buyers list with a property map' },
+        { src: '/ci-stats.webp', full: '/ci-stats-full.webp', alt: 'Connected Investors: stats of a property list', caption: 'Stats of a property list' },
+        { src: '/ci-mobile.webp', full: '/ci-mobile-full.webp', alt: 'Connected Investors: mobile version with the map and the property list', caption: 'Mobile version' },
+      ],
     },
     {
       period: 'Dec 2021 — Aug 2023',
